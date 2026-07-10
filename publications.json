@@ -1,7 +1,7 @@
 {
   "publications": [
     {
-      "title": "FLuX: Federated Learning in Highly Unavailable Heterogeneous Conditions",
+      "title": "Robust Federated Learning Under Real-World Client Churn",
       "authors": [
         "D Garg",
         "N Lakhani",
@@ -10,11 +10,13 @@
         "A Tumanov",
         "A Gavrilovska"
       ],
-      "venue": "Preprint",
-      "thumbnail": "images/thumbs/tech_tower_steps.jpg",
+      "venue": "arXiv (2026)",
+      "thumbnail": "images/thumbs/felix.png",
       "selected": 1,
       "award": "",
-      "links": {}
+      "links": {
+        "link": "https://arxiv.org/abs/2607.06979"
+      }
     },
     {
       "title": "Heterogeneous ML Serving with Mechanism/Policy Separation",

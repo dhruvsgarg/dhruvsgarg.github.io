@@ -2,6 +2,7 @@
   "experience": [
     {
       "org": "SK hynix America",
+      "logo": "images/sk_hynix_logo.png",
       "group": "AI Systems Research",
       "role": "PhD Research Intern",
       "location": "San Jose, CA",
@@ -30,6 +31,7 @@
     },
     {
       "org": "Adobe Research",
+      "logo": "images/adobe_logo.png",
       "role": "PhD Research Intern",
       "start": "2025-05",
       "end": "2025-08",

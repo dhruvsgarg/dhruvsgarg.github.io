@@ -374,6 +374,12 @@ function loadExperience() {
     data.experience.forEach(job => {
       const wrap = el('div', 'exp-org');
       const head = el('div', 'exp-head');
+      if (job.logo) {
+        const logo = el('img', 'exp-logo');
+        logo.src = job.logo;
+        logo.alt = job.org + ' logo';
+        head.appendChild(logo);
+      }
       head.appendChild(el('span', 'exp-org-name', job.org));
       const meta = [job.group, job.role, job.location].filter(Boolean).join(' · ');
       head.appendChild(el('span', 'exp-meta', meta));

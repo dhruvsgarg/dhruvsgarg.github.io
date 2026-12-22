@@ -588,6 +588,14 @@ strong {
   margin-bottom: 0.4rem;
 }
 
+.exp-logo {
+  height: 28px;
+  width: auto;
+  max-width: 80px;
+  object-fit: contain;
+  align-self: center;
+}
+
 .exp-org-name {
   font-weight: 500;
   font-size: 1.1rem;

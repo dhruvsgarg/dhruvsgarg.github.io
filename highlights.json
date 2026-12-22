@@ -10,6 +10,9 @@
     { "id": "chicago", "name": "Chicago, IL, USA", "lat": 41.8781, "lng": -87.6298, "category": "conference" },
     { "id": "sf", "name": "San Francisco, CA, USA", "lat": 37.7749, "lng": -122.4194, "category": "race" },
     { "id": "sunnyvale", "name": "Sunnyvale, CA, USA", "lat": 37.3688, "lng": -122.0363, "category": "road-trip" },
+    { "id": "dallas", "name": "Dallas, TX, USA", "lat": 32.7767, "lng": -96.7970, "category": "road-trip" },
+    { "id": "santa-fe", "name": "Santa Fe, NM, USA", "lat": 35.6870, "lng": -105.9378, "category": "road-trip" },
+    { "id": "las-vegas", "name": "Las Vegas, NV, USA", "lat": 36.1699, "lng": -115.1398, "category": "road-trip" },
     { "id": "orlando", "name": "Orlando, FL, USA", "lat": 28.5384, "lng": -81.3789, "category": "road-trip" },
     { "id": "tampa", "name": "Tampa, FL, USA", "lat": 27.9506, "lng": -82.4572, "category": "road-trip" },
     { "id": "yosemite", "name": "Yosemite National Park, CA, USA", "lat": 37.8651, "lng": -119.5383, "category": "national-park" },
@@ -19,7 +22,7 @@
     {
       "date": "2026-11-01",
       "title": "Finished the Golden Gate Half Marathon, San Francisco",
-      "text": "Finish time: TBD.",
+      "text": "Finish time: 2:36:50.",
       "categories": ["life"],
       "images": [{ "placeholder": "Race photo coming soon" }],
       "places": ["sf"]
@@ -29,7 +32,7 @@
       "title": "Demo at SC26, Chicago",
       "text": "Multi-modal agent serving on a shared CXL memory pool, at the SK hynix booth.",
       "categories": ["talks", "internships"],
-      "images": [{ "placeholder": "SC26 logo coming soon" }, { "placeholder": "SC26 stall photo coming soon" }],
+      "images": ["images/logos/sc26.png"],
       "places": ["chicago"]
     },
     {
@@ -37,7 +40,7 @@
       "title": "Demo at the OCP Global Summit, San Jose (Oct 12–15)",
       "text": "“Agentic AI serving with computational pooled memory”, at the SK hynix booth.",
       "categories": ["talks", "internships"],
-      "images": [{ "placeholder": "OCP logo coming soon" }, { "placeholder": "OCP stall photo coming soon" }],
+      "images": ["images/logos/ocp_global_summit.png"],
       "places": ["san-jose"]
     },
     {
@@ -47,12 +50,12 @@
       "places": ["san-jose"]
     },
     {
-      "date": "2026-08-25",
+      "date": "2026-08-26",
       "title": "Cross-country road trip, Atlanta → Sunnyvale in 4 days",
-      "text": "Aug 25 morning to Aug 29 night, with a friend. Stops: TBD.",
+      "text": "Aug 26 to Aug 29, with a friend. Stops: Dallas, Santa Fe and Las Vegas.",
       "categories": ["life"],
       "images": [{ "placeholder": "Road-trip photos coming soon" }],
-      "places": ["atlanta", "sunnyvale"],
+      "places": ["atlanta", "dallas", "santa-fe", "las-vegas", "sunnyvale"],
       "route": true
     },
     {
@@ -78,6 +81,7 @@
     {
       "date": "2025-04",
       "title": "Presented SuperServe at NSDI '25, Philadelphia",
+      "images": ["images/logos/nsdi_25.png"],
       "text": "SuperServe: Fine-grained Inference Serving for Unpredictable Workloads.",
       "categories": ["talks", "research"],
       "places": ["philadelphia"],
@@ -86,6 +90,7 @@
     {
       "date": "2025-03",
       "title": "Presented at EuroMLSys '25 (co-located with EuroSys), Rotterdam",
+      "images": ["images/logos/euromlsys_25.png"],
       "text": "Client Availability in Federated Learning: It Matters!",
       "categories": ["talks", "research"],
       "places": ["rotterdam"],
@@ -94,26 +99,26 @@
     {
       "date": "2024-03",
       "title": "Lab road trip, Atlanta → Orlando & Tampa",
-      "text": "Universal Studios and the beaches. Month: March or April, TBD.",
+      "text": "Universal Studios and the beaches.",
       "categories": ["life"],
       "images": [{ "placeholder": "Trip photos coming soon" }],
       "places": ["atlanta", "orlando", "tampa"],
       "route": true
     },
     {
-      "date": null,
+      "date": "2026-08",
       "title": "National parks: Yosemite",
-      "text": "Date, friends and photos coming.",
+      "text": "Visited in July 2022 and again in August 2026.",
       "categories": ["life"],
-      "images": [{ "placeholder": "Photos coming soon" }],
+      "images": ["images/thumbs/yosemite.jpg"],
       "places": ["yosemite"]
     },
     {
-      "date": null,
+      "date": "2026-05",
       "title": "National parks: New River Gorge",
-      "text": "Date, friends and photos coming.",
+      "text": "Visited in May 2026.",
       "categories": ["life"],
-      "images": [{ "placeholder": "Photos coming soon" }],
+      "images": ["images/thumbs/new_river_gorge.jpg"],
       "places": ["new-river-gorge"]
     }
   ]

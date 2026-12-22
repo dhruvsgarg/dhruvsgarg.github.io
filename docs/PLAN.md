@@ -18,23 +18,19 @@ The SK hynix internship, the Experience section, the Latest strip, categorized H
 
 - **Confidentiality.** The SK hynix work is unpublished. The site describes the problem, the approach, the hardware and the public demos, with qualitative claims only: no numbers and no internal plots. After the paper is out: add links and final results.
 - **Double-blind.** Both SK hynix projects will go to double-blind venues. On the site: no system or paper names, and no wording copied from a paper's title or abstract. Describe the work at the level of the public demo. Add the paper's name when it is accepted or public. This applies to `publications.json` too (README's "under review" rule). A diagram we draw ourselves is allowed only if it shows no more than the demo did.
-- **Open question:** A-Mosaic (Adobe) is already a named "In Preparation" entry in `publications.json` and appears by name in Experience and Highlights. Check whether it is also going to a double-blind venue; if so, anonymize it everywhere.
+- **A-Mosaic (Adobe)** is not going to a double-blind venue yet, so it stays named as is. Revisit if that changes.
 - Don't name the road-trip friend unless they agree.
 
 ## Work items
 
-### 1. Assets: `blocked (needs files from Dhruv / official press kits)`
-- Official event logos for **OCP Global Summit** and **SC26**, from their media/press kits, saved small under `images/logos/` (don't alter them). Then replace the `"OCP logo coming soon"` and `"SC26 logo coming soon"` placeholders with the paths, in both `experience.json` and `highlights.json`. Paths containing `/logos/` are fitted without cropping.
-- Photos to add, replacing the `{ "placeholder": ... }` entries in `highlights.json` / `experience.json`: OCP stall, SC26 stall, half-marathon, Atlanta → Sunnyvale road trip, lab trip to Orlando/Tampa, national parks.
+### 1. Photos still to add: `todo`
+All logos, the park photos and the finish time, lab-trip month, road-trip stops and park dates are in. What is left are photos, each a `{ "placeholder": ... }` entry in `highlights.json`:
+- Half-marathon, road trip, lab trip to Orlando/Tampa. Optional: more national-park photos and parks (one place per item), older pre-2025 highlights.
+- No stall photos: the booths show more than the demo, and they are unreadable at thumbnail size.
 - Keep images small (see README "Images").
 
-### 2. Values to fill in (Dhruv): `todo`
-Search the JSON files for `TBD` and `coming`.
-- Half-marathon finish time (`highlights.json`, text "Finish time: TBD.").
-- Lab trip month: March or April 2024 (currently `2024-03`; the text says "TBD"). Remove the "TBD" from the text once known.
-- Atlanta → Sunnyvale road-trip stops: add the stop places to `places` (category `road-trip`) and list them in order in the item's `places`. The route is currently a straight line Atlanta → Sunnyvale. Confirm the dates (Aug 25–29, 2026).
-- National parks: dates (items currently have `"date": null`, shown as "Date TBD"), friends' groups, photos, and more parks as separate items (one place each).
-- Older highlights from before 2025 can be added.
+### 2. Still unknown: `todo`
+- Whether the road-trip friend agrees to be named (until then, unnamed).
 
 ### 3. Checks not yet done: `todo`
 Only the desktop render was checked (headless Chrome). Still to verify in a real browser:

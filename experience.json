@@ -1,0 +1,48 @@
+{
+  "experience": [
+    {
+      "org": "SK hynix America",
+      "group": "AI Systems Research",
+      "role": "PhD Research Intern",
+      "location": "San Jose, CA",
+      "start": "2026-08-31",
+      "end": "2026-12-17",
+      "projects": [
+        {
+          "title": "Agentic AI serving with computational pooled memory",
+          "summary": "Long-context, multi-turn agent serving on a CXL memory module with near-memory compute (Marvell Structera A), so work on the KV cache runs next to the memory instead of on the GPU. This improves throughput and time-to-first-token under load.",
+          "demo": { "event": "OCP Global Summit 2026, San Jose, SK hynix booth", "when": "Oct 12–15, 2026" },
+          "images": [
+            { "placeholder": "OCP logo coming soon" },
+            { "placeholder": "OCP stall photo coming soon" }
+          ],
+          "links": {}
+        },
+        {
+          "title": "Multi-modal agent serving on a shared CXL memory pool",
+          "summary": "Agents that re-send their screenshots every turn reuse already-processed images across frontend hosts through SK hynix's Niagara CXL memory pool, with vLLM and NVIDIA Dynamo. This gives substantially higher throughput and lower time-to-first-token than the stock serving stacks.",
+          "demo": { "event": "SC26, Chicago, SK hynix booth", "when": "Nov 2026" },
+          "images": [
+            { "placeholder": "SC26 logo coming soon" },
+            { "placeholder": "SC26 stall photo coming soon" }
+          ],
+          "links": {}
+        }
+      ]
+    },
+    {
+      "org": "Adobe Research",
+      "role": "PhD Research Intern",
+      "start": "2025-05",
+      "end": "2025-08",
+      "projects": [
+        {
+          "title": "A-Mosaic",
+          "summary": "Designing and deploying reliable new AI agents through efficient reuse.",
+          "images": ["images/thumbs/tech_tower_steps.jpg"],
+          "links": {}
+        }
+      ]
+    }
+  ]
+}

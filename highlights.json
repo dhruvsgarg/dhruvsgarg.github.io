@@ -1,0 +1,120 @@
+{
+  "places": [
+    { "id": "atlanta", "name": "Atlanta, GA, USA", "lat": 33.7490, "lng": -84.3880, "category": "work" },
+    { "id": "paris", "name": "Paris, France", "lat": 48.8566, "lng": 2.3522, "category": "vacation" },
+    { "id": "reykjavik", "name": "Reykjavik Airport", "lat": 64.13, "lng": -21.94, "category": "layover" },
+    { "id": "rotterdam", "name": "Rotterdam, Netherlands", "lat": 51.9244, "lng": 4.4777, "category": "conference" },
+    { "id": "philadelphia", "name": "Philadelphia, PA, USA", "lat": 39.9526, "lng": -75.1652, "category": "conference" },
+    { "id": "bangalore", "name": "Bangalore, India", "lat": 12.9716, "lng": 77.5946, "category": "talk" },
+    { "id": "san-jose", "name": "San Jose, CA, USA", "lat": 37.3382, "lng": -121.8863, "category": "conference" },
+    { "id": "chicago", "name": "Chicago, IL, USA", "lat": 41.8781, "lng": -87.6298, "category": "conference" },
+    { "id": "sf", "name": "San Francisco, CA, USA", "lat": 37.7749, "lng": -122.4194, "category": "race" },
+    { "id": "sunnyvale", "name": "Sunnyvale, CA, USA", "lat": 37.3688, "lng": -122.0363, "category": "road-trip" },
+    { "id": "orlando", "name": "Orlando, FL, USA", "lat": 28.5384, "lng": -81.3789, "category": "road-trip" },
+    { "id": "tampa", "name": "Tampa, FL, USA", "lat": 27.9506, "lng": -82.4572, "category": "road-trip" },
+    { "id": "yosemite", "name": "Yosemite National Park, CA, USA", "lat": 37.8651, "lng": -119.5383, "category": "national-park" },
+    { "id": "new-river-gorge", "name": "New River Gorge National Park, WV, USA", "lat": 38.0700, "lng": -81.0830, "category": "national-park" }
+  ],
+  "highlights": [
+    {
+      "date": "2026-11-01",
+      "title": "Finished the Golden Gate Half Marathon, San Francisco",
+      "text": "Finish time: TBD.",
+      "categories": ["life"],
+      "images": [{ "placeholder": "Race photo coming soon" }],
+      "places": ["sf"]
+    },
+    {
+      "date": "2026-11",
+      "title": "Demo at SC26, Chicago",
+      "text": "Multi-modal agent serving on a shared CXL memory pool, at the SK hynix booth.",
+      "categories": ["talks", "internships"],
+      "images": [{ "placeholder": "SC26 logo coming soon" }, { "placeholder": "SC26 stall photo coming soon" }],
+      "places": ["chicago"]
+    },
+    {
+      "date": "2026-10",
+      "title": "Demo at the OCP Global Summit, San Jose (Oct 12–15)",
+      "text": "“Agentic AI serving with computational pooled memory”, at the SK hynix booth.",
+      "categories": ["talks", "internships"],
+      "images": [{ "placeholder": "OCP logo coming soon" }, { "placeholder": "OCP stall photo coming soon" }],
+      "places": ["san-jose"]
+    },
+    {
+      "date": "2026-08-31",
+      "title": "Joined SK hynix America (AI Systems Research) as a PhD Research Intern",
+      "categories": ["internships"],
+      "places": ["san-jose"]
+    },
+    {
+      "date": "2026-08-25",
+      "title": "Cross-country road trip, Atlanta → Sunnyvale in 4 days",
+      "text": "Aug 25 morning to Aug 29 night, with a friend. Stops: TBD.",
+      "categories": ["life"],
+      "images": [{ "placeholder": "Road-trip photos coming soon" }],
+      "places": ["atlanta", "sunnyvale"],
+      "route": true
+    },
+    {
+      "date": "2026-07",
+      "title": "FLuX preprint on arXiv",
+      "text": "Robust federated learning under real-world client churn.",
+      "categories": ["research"],
+      "links": { "arXiv": "https://arxiv.org/abs/2607.06979" }
+    },
+    {
+      "date": "2025-06",
+      "title": "Talk: “Getting Started in Distributed ML”",
+      "text": "Systems for Machine Learning workshop, CDS, IISc Bangalore.",
+      "categories": ["talks"],
+      "places": ["bangalore"]
+    },
+    {
+      "date": "2025-05",
+      "title": "Joined Adobe Research as a PhD Research Intern",
+      "text": "Worked on A-Mosaic, through mid-Aug 2025.",
+      "categories": ["internships"]
+    },
+    {
+      "date": "2025-04",
+      "title": "Presented SuperServe at NSDI '25, Philadelphia",
+      "text": "SuperServe: Fine-grained Inference Serving for Unpredictable Workloads.",
+      "categories": ["talks", "research"],
+      "places": ["philadelphia"],
+      "links": { "PDF": "https://www.usenix.org/system/files/nsdi25-khare.pdf" }
+    },
+    {
+      "date": "2025-03",
+      "title": "Presented at EuroMLSys '25 (co-located with EuroSys), Rotterdam",
+      "text": "Client Availability in Federated Learning: It Matters!",
+      "categories": ["talks", "research"],
+      "places": ["rotterdam"],
+      "links": { "Paper": "https://dl.acm.org/doi/10.1145/3721146.3721964" }
+    },
+    {
+      "date": "2024-03",
+      "title": "Lab road trip, Atlanta → Orlando & Tampa",
+      "text": "Universal Studios and the beaches. Month: March or April, TBD.",
+      "categories": ["life"],
+      "images": [{ "placeholder": "Trip photos coming soon" }],
+      "places": ["atlanta", "orlando", "tampa"],
+      "route": true
+    },
+    {
+      "date": null,
+      "title": "National parks: Yosemite",
+      "text": "Date, friends and photos coming.",
+      "categories": ["life"],
+      "images": [{ "placeholder": "Photos coming soon" }],
+      "places": ["yosemite"]
+    },
+    {
+      "date": null,
+      "title": "National parks: New River Gorge",
+      "text": "Date, friends and photos coming.",
+      "categories": ["life"],
+      "images": [{ "placeholder": "Photos coming soon" }],
+      "places": ["new-river-gorge"]
+    }
+  ]
+}

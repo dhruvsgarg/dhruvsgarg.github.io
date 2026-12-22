@@ -1,104 +1,131 @@
-# Minimal Academic Website Template
+# dhruvsgarg.github.io
 
-A clean, minimal academic website template, designed for researchers and PhD students. The design and source code are from [Yuhui Zhang](https://cs.stanford.edu/~yuhuiz/).
+Personal academic website of Dhruv Garg (PhD student, CS, Georgia Tech), served by GitHub Pages from the `master` branch at <https://dhruvsgarg.github.io/>.
 
-![Screenshot](images/demo.jpg)
+This README is for maintaining the site and adding features. Work that is planned or in progress is tracked in **[docs/PLAN.md](docs/PLAN.md)**: one living plan, updated in place.
 
-## Features
+## Run locally
 
-- Minimalist, academic-focused design
-- Responsive layout
-- Easy to customize
-- SEO-friendly meta tags
-- Publication showcase support
+```sh
+python3 -m http.server 8000     # then open http://localhost:8000
+```
 
-## Quick Start
+Opening `index.html` directly (`file://`) does **not** work: `scripts.js` loads its JSON with `fetch()`, which browsers block for local files. The section then shows "Error loading publications."
 
-0. Clone this repository and `cd` into the directory
-1. Run `python -m http.server` and visit `http://localhost:8000`
-2. Replace placeholders marked with `[brackets]` in `index.html`
-3. Update profile photo in `images/profile.jpeg`
-4. Modify `publications.json` for your papers
-5. Customize sections as needed (About, Research, News, etc.)
+There is no build step and no dependencies. Fonts (Merriweather) and icons (Font Awesome 5.15) come from CDNs.
 
-## File Structure
+## Files
 
 ```
 .
-├── index.html          # Main webpage
-├── styles.css          # CSS styling
-├── scripts.js          # JavaScript for dynamic content
-├── publications.json   # Publication data
-└── images/            # Image assets
-    # Minimal Academic Website Template
+├── index.html          # the whole page: <head> metadata, header, nav and every section
+├── styles.css          # all styling, including the responsive rules (@media) near the end
+├── scripts.js          # renders the JSON-driven sections; image rotator and modal; travel map; nav scroll offset
+├── publications.json   # publication data (see below)
+├── experience.json     # internships, one card per project (see below)
+├── highlights.json     # highlight items and map places (see below)
+├── images/
+│   ├── profile.png     # header photo; also the og:image / twitter:image
+│   ├── demo.jpg        # template screenshot (unused)
+│   └── thumbs/         # publication thumbnails
+├── docs/PLAN.md        # the current plan for site changes
+├── .nojekyll           # tells GitHub Pages to serve files as they are, without Jekyll
+└── LICENSE             # MIT (from the original template)
+```
 
-    A clean, minimal academic website template, designed for researchers and PhD students. The design and source code are from [Yuhui Zhang](https://cs.stanford.edu/~yuhuiz/).
+## Page structure
 
-    ![Screenshot](images/demo.jpg)
+`index.html` sections, in order: header (name, contact, social icons, photo) → sticky `nav.top-nav` → `#about` → `#research` → `#latest` → `#publications` → `#experience` → `#highlights` → `#awards` → `#services` → footer.
 
-    ## Features
+- **Adding a section:** add a `<section id="...">` inside `<main>` and a matching `<li><a href="#...">` in `nav.top-nav`. `scripts.js` gives every section a `scroll-margin-top` automatically, so the sticky nav doesn't cover its heading.
+- **Hand-written in HTML:** About, Research, Awards and Service. Publications, Experience, Latest and Highlights are rendered by `scripts.js` from JSON.
 
-    - Minimalist, academic-focused design
-    - Responsive layout
-    - Easy to customize
-    - SEO-friendly meta tags
-    - Publication showcase support
+## publications.json
 
-    ## Quick Start
+`scripts.js` loads `publications.json` and renders each entry as a card: a thumbnail on the left, text on the right. Clicking the thumbnail opens it full-size in the modal.
 
-    0. Clone this repository and `cd` into the directory
-    1. Run `python -m http.server` and visit `http://localhost:8000`
-    2. Replace placeholders marked with `[brackets]` in `index.html`
-    3. Update profile photo in `images/profile.jpeg`
-    4. Modify `publications.json` for your papers
-    5. Customize sections as needed (About, Research, News, etc.)
-
-    ## File Structure
-
-    ```
-    .
-    ├── index.html          # Main webpage
-    ├── styles.css          # CSS styling
-    ├── scripts.js          # JavaScript for dynamic content
-    ├── publications.json   # Publication data
-    └── images/            # Image assets
-            └── profile.jpg
-    ```
-
-    ## publications.json (how it works)
-
-    Publications displayed on the site are loaded dynamically from `publications.json` by `scripts.js`.
-
-    Each publication entry is an object with fields like:
-
-    ```
+```json
+{
+  "publications": [
     {
-        "title": "Paper Title",
-        "authors": ["D Garg", "A Other"],
-        "venue": "Conference/Year",
-        "thumbnail": "images/thumbs/tech_tower_steps.jpg",
-        "selected": 1,
-        "award": "Best Paper",
-        "links": { "pdf": "https://...", "doi": "https://...", "video": "https://..." }
+      "title": "Paper Title",
+      "authors": ["D Garg", "A Other"],
+      "venue": "NSDI 2025",
+      "thumbnail": "images/thumbs/paper.png",
+      "selected": 1,
+      "award": "",
+      "links": { "pdf": "...", "doi": "...", "link": "...", "code": "...", "project": "...", "video": "..." }
     }
-    ```
+  ]
+}
+```
 
-    - `thumbnail` should be a relative path under `images/thumbs/` if you add images.
-    - `selected: 1` marks it as part of the Selected publications view; `0` keeps it hidden unless the user clicks "Show All".
+| field | meaning |
+|---|---|
+| `title`, `venue` | plain text |
+| `authors` | list of names; any name containing `D Garg` is bolded (`.highlight-name`) |
+| `thumbnail` | path under `images/thumbs/`, or a list of images (see "Image rotator") |
+| `selected` | `1` = shown in the default "Selected Publications" view; `0` = shown only after "Show All" |
+| `award` | optional badge next to the venue; leave `""` for none |
+| `links` | all optional; shown in the order pdf, doi, link, code, project, video as `[PDF] [DOI] [Link] [Code] [Project Page] [Video]` |
 
-    ### Adding thumbnails
+The list order in the file is the display order (newest first).
 
-    1. Add images under `images/thumbs/` (prefer small, optimized images; WebP encouraged).
-    2. Use filenames that match `thumbnail` values in `publications.json`.
+**Papers under double-blind review:** use an anonymized or changed title, or a placeholder such as "A work on scheduling for datacenter workloads", with venue "Under Review". Don't link a PDF. Restore the real title and add links once the paper is public.
 
-    ### Mentor/advisor links and styling
+## Image rotator
 
-    Mentor/advisor lines in `index.html` use `.mentor` and `.mentor-link` classes. Replace placeholder `href="#"` values with actual profile URLs. The CSS will render these subtly (italic and faint dotted underline).
+`createRotator(images, alt, size)` in `scripts.js` builds every image box (publications, experience, highlights). `images` is a path or a list whose items are paths or `{ "placeholder": "Photo coming soon" }` (a styled box with that text). With several images it cross-fades every 5 s; it pauses on hover/focus and while off-screen. Under `prefers-reduced-motion` it doesn't rotate, and the dots switch images by hand. A click opens the current image in the modal. Paths containing `/logos/` are fitted without cropping.
 
-    ## License
+## experience.json
 
-    MIT License
+```json
+{ "experience": [ {
+  "org": "...", "group": "...", "role": "...", "location": "...",
+  "start": "2026-08-31", "end": "2026-12-17",
+  "projects": [ {
+    "title": "...", "summary": "...",
+    "demo": { "event": "...", "when": "Oct 12–15, 2026" },
+    "images": ["images/..", { "placeholder": "..." }], "links": { "Label": "url" }
+  } ]
+} ] }
+```
 
-    ---
+`group`, `location`, `demo` and `links` are optional. Dates are `YYYY-MM` or `YYYY-MM-DD`. Each project is one card. SK hynix work is unpublished and double-blind: no numbers, plots, or system or paper names (see docs/PLAN.md).
 
-    For a live example, visit [Yuhui Zhang's website](https://cs.stanford.edu/~yuhuiz/).
+## highlights.json
+
+```json
+{ "places": [ { "id": "sf", "name": "San Francisco, CA, USA", "lat": 37.77, "lng": -122.42, "category": "race" } ],
+  "highlights": [ {
+    "date": "2026-11-01", "title": "...", "text": "...",
+    "categories": ["life"], "images": [], "places": ["sf"], "route": false, "links": { "Label": "url" }
+  } ] }
+```
+
+- `date`: `YYYY-MM` or `YYYY-MM-DD`; `null` shows "Date TBD" and sorts last. Newest first.
+- `categories`: `research`, `internships`, `talks`, `life`. Labels, order and which sections start open are the `CATEGORIES` constant in `scripts.js`. An item appears in every category it lists.
+- "Latest" = the 3 newest dated items. Items without `images` render as a compact line.
+- Place categories (marker colors, `PLACE_COLORS` in `scripts.js`): `conference`, `talk`, `road-trip`, `national-park`, `race`, `work`, `vacation`, `layover`. Places that no item refers to are map-only.
+- `route: true` joins the item's `places`, in order, as a line on the map.
+- The map (Leaflet 1.9.4 from unpkg with SRI hashes, OpenStreetMap tiles) is loaded only when "Life Adventures" is first opened. Update the hashes in `LEAFLET` if you change the version.
+
+## Images
+
+- Thumbnails are shown at about 200 px wide. Keep them small: a width of about 400–600 px, under ~150 KB, in PNG for diagrams and JPG or WebP for photos.
+- Use lowercase file names with underscores, e.g. `images/thumbs/client_availability_fl.png`.
+- For `images/profile.png`, keep the absolute URL in the `og:image` and `twitter:image` meta tags in sync if you rename it.
+
+## Checklist for every update
+
+1. Run the site locally and check the changed section, also on a narrow (mobile-width) window.
+2. Update `Last updated: <Month Year>` in the footer.
+3. If the year has changed, check the About text (e.g. "fourth year PhD student").
+4. Keep the Research section's paper links in step with `publications.json`.
+5. If you change the name, title or social profiles, also update the `<meta>` tags and the JSON-LD block in `<head>`.
+6. Don't publish unpublished results (numbers, plots) from papers in progress or from internships. Describe the work, and add the results when the paper is public.
+7. Commit to `master` and push. GitHub Pages redeploys within a minute or two.
+
+## Credits
+
+Design and original source: [Yuhui Zhang's website](https://cs.stanford.edu/~yuhuiz/) (minimal academic template). MIT License.

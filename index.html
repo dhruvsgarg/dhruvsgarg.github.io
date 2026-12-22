@@ -54,7 +54,7 @@
         href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <!-- Leaflet for travel map (removed) -->
+    <!-- Leaflet is injected by scripts.js the first time "Life Adventures" is opened -->
 </head>
 
 <body id="top">
@@ -78,7 +78,7 @@
                 fa-envelope"></i></a>
                 <a href="https://www.instagram.com/dhrvgrg/" target="_blank" rel="noopener"><i
                         class="fab fa-instagram"></i></a>
-                <a href="https://x.com/grgdhrv"><i class="fab
+                <a href="https://x.com/grgdhrv" target="_blank" rel="noopener"><i class="fab
                 fa-twitter"></i></a>
             </div>
         </div>
@@ -92,8 +92,9 @@
         <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
-            <li><a href="#news">News</a></li>
             <li><a href="#publications">Publications</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#highlights">Highlights</a></li>
             <li><a href="#awards">Awards</a></li>
             <li><a href="#services">Service</a></li>
         </ul>
@@ -102,7 +103,7 @@
     <main>
         <section id="about">
             <h2>About</h2>
-            <p>Hi — I'm Dhruv Garg, a third year PhD student in Computer Science
+            <p>Hi — I'm Dhruv Garg, a fourth year PhD student in Computer Science
                 at Georgia Tech. I am advised by
                 <a href="https://faculty.cc.gatech.edu/~atumanov/" class="mentor-link" target="_blank"
                     rel="noopener">Prof. Alexey
@@ -125,7 +126,7 @@
                         href="https://www.usenix.org/system/files/nsdi25-khare.pdf">SuperServe[NSDI
                         '25]</a>, <a href="#">Heterogeneous ML model serving[Paper Under
                         Review]</a>)</li>
-                <li>Robust Federated Learning (<a href="#">FLuX[Preprint]</a>,
+                <li>Robust Federated Learning (<a href="https://arxiv.org/abs/2607.06979" target="_blank" rel="noopener">FLuX[Preprint]</a>,
                     <a href="#">FLuX-FFL[In Preparation]</a>, <a
                         href="https://dl.acm.org/doi/10.1145/3721146.3721964">Client
                         Availability[EuroMLSys'25]</a>, <a
@@ -139,23 +140,10 @@
             </ul>
         </section>
 
-        <section id="news">
-            <h2>News</h2>
-            <div class="news-container">
-                <ul class="news-list">
-                    <li>06/2025: Gave a talk on "Getting Started in Distributed
-                        ML" at the Systems for Machine Learning workshop at CDS,
-                        IISc Bangalore.</li>
-                    <li>05/2025: Joined Adobe Research as a PhD Research Intern.
-                        Worked on A-Mosaic, a system to design and deploy reliable,
-                        new AI agents via efficient re-use.</li>
-                    <li>04/2025: Presented at NSDI '25 — SuperServe:
-                        Fine-grained Inference Serving for Unpredictable
-                        Workloads.</li>
-                    <li>03/2025: Presented at EuroMLSys '25 (co-located with
-                        EuroSys) — Client Availability in Federated Learning: It
-                        Matters!</li>
-                </ul>
+        <section id="latest">
+            <h2>Latest</h2>
+            <div id="latest-container" class="latest-strip">
+                <!-- Rendered by scripts.js from highlights.json -->
             </div>
         </section>
 
@@ -167,6 +155,20 @@
             <div id="publications-container">
                 <!-- Publications will be dynamically loaded here by scripts.js
                 -->
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div id="experience-container">
+                <!-- Rendered by scripts.js from experience.json -->
+            </div>
+        </section>
+
+        <section id="highlights">
+            <h2>Highlights</h2>
+            <div id="highlights-container">
+                <!-- Rendered by scripts.js from highlights.json -->
             </div>
         </section>
 
@@ -248,7 +250,7 @@
 
 
     <footer>
-        <p>Last updated: October 2025. Design and source code from <a href="https://cs.stanford.edu/~yuhuiz/">Yuhui
+        <p>Last updated: December 2026. Design and source code from <a href="https://cs.stanford.edu/~yuhuiz/">Yuhui
                 Zhang's website</a>.</p>
     </footer>
 

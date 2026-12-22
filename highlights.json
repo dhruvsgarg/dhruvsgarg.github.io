@@ -1,8 +1,6 @@
 {
   "places": [
     { "id": "atlanta", "name": "Atlanta, GA, USA", "lat": 33.7490, "lng": -84.3880, "category": "work" },
-    { "id": "paris", "name": "Paris, France", "lat": 48.8566, "lng": 2.3522, "category": "vacation" },
-    { "id": "reykjavik", "name": "Reykjavik Airport", "lat": 64.13, "lng": -21.94, "category": "layover" },
     { "id": "rotterdam", "name": "Rotterdam, Netherlands", "lat": 51.9244, "lng": 4.4777, "category": "conference" },
     { "id": "philadelphia", "name": "Philadelphia, PA, USA", "lat": 39.9526, "lng": -75.1652, "category": "conference" },
     { "id": "bangalore", "name": "Bangalore, India", "lat": 12.9716, "lng": 77.5946, "category": "talk" },
@@ -70,6 +68,7 @@
       "title": "Talk: “Getting Started in Distributed ML”",
       "text": "Systems for Machine Learning workshop, CDS, IISc Bangalore.",
       "categories": ["talks"],
+      "images": ["images/logos/iisc.png"],
       "places": ["bangalore"]
     },
     {

@@ -106,7 +106,8 @@ The list order in the file is the display order (newest first).
 - `date`: `YYYY-MM` or `YYYY-MM-DD`; `null` shows "Date TBD" and sorts last. Newest first.
 - `categories`: `research`, `internships`, `talks`, `life`. Labels, order and which sections start open are the `CATEGORIES` constant in `scripts.js`. An item appears in every category it lists.
 - "Latest" = the 3 newest dated items. Items without `images` render as a compact line.
-- Place categories (marker colors, `PLACE_COLORS` in `scripts.js`): `conference`, `talk`, `road-trip`, `national-park`, `race`, `work`, `vacation`, `layover`. Places that no item refers to are map-only.
+- Place categories (marker colors, `PLACE_COLORS` in `scripts.js`): `conference`, `talk`, `road-trip`, `national-park`, `race`, `work`, `vacation`, `layover`. A place is shown on the map only if at least one item lists it in `places`.
+- **Adding a trip or event:** (1) add any new place to `places` with an `id`, name, `lat`/`lng` (right-click the spot in Google Maps to copy them) and a `category`; (2) add one item to `highlights` with `categories: ["life"]` (or `talks`, ...) and `places: ["that-id"]`. Nothing else to touch. An existing place can be reused by many items.
 - `route: true` joins the item's `places`, in order, as a line on the map.
 - The map (Leaflet 1.9.4 from unpkg with SRI hashes, OpenStreetMap tiles) is loaded only when "Life Adventures" is first opened. Update the hashes in `LEAFLET` if you change the version.
 

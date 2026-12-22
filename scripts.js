@@ -554,7 +554,10 @@ function startTravelMap(mapBox) {
     const byId = {};
     places.forEach(p => { byId[p.id] = p; });
 
-    places.forEach(p => {
+    // Only places that some highlight refers to are shown (marker, legend, bounds)
+    const used = new Set(highlights.flatMap(h => h.places || []));
+    const shown = places.filter(p => used.has(p.id));
+    shown.forEach(p => {
       const marker = L.circleMarker([p.lat, p.lng], {
         radius: 7, color: '#fff', weight: 1.5, fillColor: PLACE_COLORS[p.category] || '#4a74b9', fillOpacity: 0.9
       }).addTo(map);
@@ -580,7 +583,7 @@ function startTravelMap(mapBox) {
     const legend = L.control({ position: 'bottomleft' });
     legend.onAdd = () => {
       const div = L.DomUtil.create('div', 'map-legend');
-      [...new Set(places.map(p => p.category))].forEach(cat => {
+      [...new Set(shown.map(p => p.category))].forEach(cat => {
         const row = el('div', 'map-legend-row');
         const dot = el('span', 'map-legend-dot');
         dot.style.background = PLACE_COLORS[cat] || '#4a74b9';
@@ -593,7 +596,7 @@ function startTravelMap(mapBox) {
     legend.addTo(map);
 
     map.invalidateSize();
-    const all = places.map(p => [p.lat, p.lng]);
+    const all = shown.map(p => [p.lat, p.lng]);
     if (all.length) map.fitBounds(all, { padding: [20, 20] });
   }).catch(err => {
     console.error(err);

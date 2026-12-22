@@ -45,6 +45,7 @@
       "date": "2026-08-31",
       "title": "Joined SK hynix America (AI Systems Research) as a PhD Research Intern",
       "categories": ["internships"],
+      "images": ["images/logos/sk_hynix.png"],
       "places": ["san-jose"]
     },
     {
@@ -75,7 +76,8 @@
       "date": "2025-05",
       "title": "Joined Adobe Research as a PhD Research Intern",
       "text": "Worked on A-Mosaic, through mid-Aug 2025.",
-      "categories": ["internships"]
+      "categories": ["internships"],
+      "images": ["images/logos/adobe.png"]
     },
     {
       "date": "2025-04",

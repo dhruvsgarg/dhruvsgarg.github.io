@@ -424,6 +424,7 @@ function loadExperience() {
       head.appendChild(el('span', 'exp-dates', formatRange(job.start, job.end)));
       wrap.appendChild(head);
 
+      const grid = el('div', 'exp-projects');
       job.projects.forEach(p => {
         const card = el('div', 'publication-item');
         card.appendChild(createRotator(p.images, p.title));
@@ -438,8 +439,9 @@ function loadExperience() {
         const links = renderLinks(p.links);
         if (links) content.appendChild(links);
         card.appendChild(content);
-        wrap.appendChild(card);
+        grid.appendChild(card);
       });
+      wrap.appendChild(grid);
       box.appendChild(wrap);
     });
   }).catch(err => {
@@ -549,7 +551,9 @@ function loadHighlights() {
           if (details.open && !mapStarted) { mapStarted = true; startTravelMap(mapBox); }
         });
       }
-      items.forEach(h => details.appendChild(createHighlightElement(h, false)));
+      const grid = el('div', 'hl-grid');
+      items.forEach(h => grid.appendChild(createHighlightElement(h, false)));
+      details.appendChild(grid);
       box.appendChild(details);
     });
   }).catch(err => {

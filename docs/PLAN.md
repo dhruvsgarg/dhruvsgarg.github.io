@@ -1,6 +1,6 @@
 # Site plan
 
-**Last updated: 2026-12-22**
+**Last updated: 2026-12-23**
 
 This is the only plan file. Update it in place: change the date, mark items `done` or `dropped` (or delete them), and add new work. Don't create new plan files. When an item is done, describe the result in [README.md](../README.md), not here.
 
@@ -12,7 +12,7 @@ Status key: `todo` · `in progress` · `done` · `dropped` · `blocked (reason)`
 
 ## Where things stand
 
-The SK hynix internship, the Experience section, the Latest strip, categorized Highlights, the shared image rotator and the lazy-loaded Leaflet travel map are all implemented. How they work and the JSON formats are in [README.md](../README.md). What is left is content (placeholders on the live page) and a few checks.
+The SK hynix internship, the Experience section, the Latest strip, categorized Highlights, the shared image rotator and the lazy-loaded Leaflet travel map are all implemented, as are the light/dark theme and the wider layout. How they work and the JSON formats are in [README.md](../README.md). What is left is content (placeholders on the live page) and a few checks.
 
 ## Decisions to keep honoring
 
@@ -38,6 +38,7 @@ Only the desktop render was checked (headless Chrome). Still to verify in a real
 - Open "Life Adventures": the map loads (and only then: no Leaflet request before), markers, legend, popups, the two routes.
 - Rotation: cross-fade every 5 s, pause on hover, dots work, and no rotation with `prefers-reduced-motion: reduce`.
 - Modal opens the image currently shown, not the placeholder.
+- Theme: toggle on a real phone (the mobile browser bar should change color with it), and a Leaflet popup in dark mode.
 - Optionally add a nav link for "Latest" (currently none).
 
 ### 4. When the SK hynix papers are public: `blocked (waiting on acceptance/arXiv)`

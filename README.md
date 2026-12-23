@@ -40,7 +40,9 @@ There is no build step and no dependencies. Fonts (Merriweather) and icons (Font
 - **Adding a section:** add a `<section id="...">` inside `<main>` and a matching `<li><a href="#...">` in `nav.top-nav`. `scripts.js` gives every section a `scroll-margin-top` automatically, so the sticky nav doesn't cover its heading.
 - **Hand-written in HTML:** About, Research, Awards and Service. Publications, Experience, Latest and Highlights are rendered by `scripts.js` from JSON.
 
-## Theme
+## Layout and theme
+
+**Width.** `body` is capped at `--container` (1160px). The header, footer and text sections stay in a centered `--column` (760px). Sections with `class="section-wide"` (Latest, Experience, Highlights) use the full width. A new section is narrow by default; add `section-wide` only if it holds a card grid. Grids: Experience project cards (`.exp-projects`) and Highlights items (`.hl-grid`) are two columns from 900px, Latest is three columns from 1080px, and everything is one column below that. Publications is always one column. Grid columns use `minmax(0, 1fr)` so long text can't push the page wider than a phone screen.
 
 **Light/dark theme.** All colors are CSS variables at the top of `styles.css`: `:root` is light, `:root[data-theme="dark"]` is dark, and a `prefers-color-scheme: dark` copy of the dark block covers visitors without JavaScript. **When you add or change a color, set it in all three blocks**, and use `rgba(var(--accent-rgb), a)` for accent tints rather than a fixed rgba.
 

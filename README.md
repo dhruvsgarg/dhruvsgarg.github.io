@@ -35,10 +35,10 @@ There is no build step and no dependencies. Fonts (Merriweather) and icons (Font
 
 ## Page structure
 
-`index.html` sections, in order: header (name, contact, social icons, photo) → sticky `nav.top-nav` → `#about` → `#research` → `#latest` → `#publications` → `#experience` → `#highlights` → `#awards` → `#services` → footer.
+`index.html` sections, in order: header (name, contact, social icons, photo) → sticky `nav.top-nav` → `#about` (intro and research-topic tiles) → `#latest` → `#publications` → `#experience` → `#highlights` → `#awards` → `#services` → footer.
 
 - **Adding a section:** add a `<section id="...">` inside `<main>` and a matching `<li><a href="#...">` in `nav.top-nav`. `scripts.js` gives every section a `scroll-margin-top` automatically, so the sticky nav doesn't cover its heading.
-- **Hand-written in HTML:** About, Research, Awards and Service. Publications, Experience, Latest and Highlights are rendered by `scripts.js` from JSON.
+- **Hand-written in HTML:** About (including the research-topic tiles, `ul.research-topics`: one sentence per topic, no paper links, under-review work unnamed), Awards and Service. Publications, Experience, Latest and Highlights are rendered by `scripts.js` from JSON.
 
 ## Layout and theme
 
@@ -133,10 +133,9 @@ The list order in the file is the display order (newest first).
 1. Run the site locally and check the changed section, also on a narrow (mobile-width) window and in both light and dark themes (nav toggle).
 2. Update `Last updated: <Month Year>` in the footer.
 3. If the year has changed, check the About text (e.g. "fourth year PhD student").
-4. Keep the Research section's paper links in step with `publications.json`.
-5. If you change the name, title or social profiles, also update the `<meta>` tags and the JSON-LD block in `<head>`.
-6. Don't publish unpublished results (numbers, plots) from papers in progress or from internships. Describe the work, and add the results when the paper is public.
-7. Commit to `master` and push. GitHub Pages redeploys within a minute or two.
+4. If you change the name, title or social profiles, also update the `<meta>` tags and the JSON-LD block in `<head>`.
+5. Don't publish unpublished results (numbers, plots) from papers in progress or from internships. Describe the work, and add the results when the paper is public.
+6. Commit to `master` and push. GitHub Pages redeploys within a minute or two.
 
 ## Credits
 

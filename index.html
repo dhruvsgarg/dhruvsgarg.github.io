@@ -105,7 +105,6 @@
     <nav class="top-nav" aria-label="Main navigation">
         <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#research">Research</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#highlights">Highlights</a></li>
@@ -121,39 +120,47 @@
     <main>
         <section id="about">
             <h2>About</h2>
-            <p>Hi — I'm Dhruv Garg, a fourth year PhD student in Computer Science
-                at Georgia Tech. I am advised by
+            <p class="about-lead">Hi — I'm Dhruv Garg, a fourth year PhD student in Computer Science
+                at Georgia Tech, advised by
                 <a href="https://faculty.cc.gatech.edu/~atumanov/" class="mentor-link" target="_blank"
-                    rel="noopener">Prof. Alexey
-                    Tumanov</a> and <a href="https://sites.cc.gatech.edu/home/ada/" class="mentor-link" target="_blank"
-                    rel="noopener">Prof. Ada
-                    Gavrilovska</a>.
-            </p>
-        </section>
-
-        <section id="research">
-            <h2>Research</h2>
-            <p>My research focuses on two parts of <strong>Systems for Machine
-                    Learning</strong>. These include <strong>Efficient ML Model
-                    Serving</strong> and
-                <strong>Robust Federated Learning</strong>. My recent works
-                explore:
-            </p>
-            <ul>
-                <li>Efficient ML Model Serving (<a
-                        href="https://www.usenix.org/system/files/nsdi25-khare.pdf">SuperServe[NSDI
-                        '25]</a>, <a href="#">Heterogeneous ML model serving[Paper Under
-                        Review]</a>)</li>
-                <li>Robust Federated Learning (<a href="https://arxiv.org/abs/2607.06979" target="_blank" rel="noopener">FLuX[Preprint]</a>,
-                    <a href="#">FLuX-FFL[In Preparation]</a>, <a
-                        href="https://dl.acm.org/doi/10.1145/3721146.3721964">Client
-                        Availability[EuroMLSys'25]</a>, <a
-                        href="https://dl.acm.org/doi/10.1145/3620678.3624665">Flame[SoCC'23]</a>)
+                    rel="noopener">Prof. Alexey Tumanov</a> and
+                <a href="https://sites.cc.gatech.edu/home/ada/" class="mentor-link" target="_blank"
+                    rel="noopener">Prof. Ada Gavrilovska</a>.
+                I build <strong>systems for machine learning</strong>:</p>
+            <!-- One crisp sentence per topic; papers live in Publications. Keep
+                 under-review work unnamed (README, double-blind rule). -->
+            <ul class="research-topics">
+                <li>
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <div>
+                        <span class="topic-name">Efficient ML serving</span>
+                        <span class="topic-text">Serving heterogeneous models and requests under bursty,
+                            unpredictable load.</span>
+                    </div>
                 </li>
-                <li>Datacenter Scheduling (<a href="#">[Paper Under
-                        Review]</a>)</li>
-                <li>Edge Computing (<a
-                        href="https://link.springer.com/chapter/10.1007%2F978-3-030-57675-2_18">TorqueDB[Euro-Par'20]</a>)
+                <li>
+                    <i class="fas fa-robot" aria-hidden="true"></i>
+                    <div>
+                        <span class="topic-name">Systems for AI agents</span>
+                        <span class="topic-text">Making agents cheaper to run by reusing work and pooling
+                            memory over CXL.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-project-diagram" aria-hidden="true"></i>
+                    <div>
+                        <span class="topic-name">Robust federated learning</span>
+                        <span class="topic-text">Federated training that stays robust as real-world clients
+                            come and go.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-server" aria-hidden="true"></i>
+                    <div>
+                        <span class="topic-name">Datacenter and edge systems</span>
+                        <span class="topic-text">Scheduling in the datacenter, and distributed learning and
+                            querying at the edge.</span>
+                    </div>
                 </li>
             </ul>
         </section>

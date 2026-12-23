@@ -19,8 +19,8 @@ There is no build step and no dependencies. Fonts (Merriweather) and icons (Font
 ```
 .
 ├── index.html          # the whole page: <head> metadata, header, nav and every section
-├── styles.css          # all styling, including the responsive rules (@media) near the end
-├── scripts.js          # renders the JSON-driven sections; image rotator and modal; travel map; nav scroll offset
+├── styles.css          # all styling: theme variables at the top, responsive rules (@media) near the end
+├── scripts.js          # theme toggle; renders the JSON-driven sections; image rotator and modal; travel map; nav scroll offset
 ├── publications.json   # publication data (see below)
 ├── experience.json     # internships, one card per project (see below)
 ├── highlights.json     # highlight items and map places (see below)
@@ -39,6 +39,15 @@ There is no build step and no dependencies. Fonts (Merriweather) and icons (Font
 
 - **Adding a section:** add a `<section id="...">` inside `<main>` and a matching `<li><a href="#...">` in `nav.top-nav`. `scripts.js` gives every section a `scroll-margin-top` automatically, so the sticky nav doesn't cover its heading.
 - **Hand-written in HTML:** About, Research, Awards and Service. Publications, Experience, Latest and Highlights are rendered by `scripts.js` from JSON.
+
+## Theme
+
+**Light/dark theme.** All colors are CSS variables at the top of `styles.css`: `:root` is light, `:root[data-theme="dark"]` is dark, and a `prefers-color-scheme: dark` copy of the dark block covers visitors without JavaScript. **When you add or change a color, set it in all three blocks**, and use `rgba(var(--accent-rgb), a)` for accent tints rather than a fixed rgba.
+
+- An inline script in `<head>` sets `data-theme` before the first paint: the OS theme, or the visitor's choice if they used the toggle during this visit (`sessionStorage`, so the next visit follows the OS again). It also sets the `theme-color` meta tag.
+- The toggle (`#theme-toggle`, right end of the sticky nav) switches light/dark; `initThemeToggle()` in `scripts.js` handles it and follows OS changes until the visitor has toggled. There is no "auto" state on purpose.
+- Dark mode: logos (`img.contain`) sit on a light chip; the map darkens only its tile layer with a CSS filter, so markers, routes, legend and popups keep their colors; body text weight goes from 300 to 400.
+- Contrast (WCAG AA, 4.5:1): light accent `#456db0` is 5.2:1 on white and 4.65:1 on the tinted link chips; dark accent `#8ab4f8` is 8.6:1 on `#12161c`. Recheck if you change a color.
 
 ## publications.json
 
@@ -119,7 +128,7 @@ The list order in the file is the display order (newest first).
 
 ## Checklist for every update
 
-1. Run the site locally and check the changed section, also on a narrow (mobile-width) window.
+1. Run the site locally and check the changed section, also on a narrow (mobile-width) window and in both light and dark themes (nav toggle).
 2. Update `Last updated: <Month Year>` in the footer.
 3. If the year has changed, check the About text (e.g. "fourth year PhD student").
 4. Keep the Research section's paper links in step with `publications.json`.

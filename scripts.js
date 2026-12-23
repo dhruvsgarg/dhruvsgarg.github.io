@@ -4,6 +4,8 @@ let showingSelected = true;
 
 // Initialize the page
 document.addEventListener('DOMContentLoaded', function () {
+  initThemeToggle();
+
   // Load publications data
   loadPublications();
   loadExperience();
@@ -35,6 +37,48 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
+// ---------------------------------------------------------------------------
+// Theme: starts in the OS theme (set in <head> before paint); the nav toggle
+// switches light/dark for the rest of the visit (sessionStorage).
+// ---------------------------------------------------------------------------
+
+const THEME_COLORS = { light: '#ffffff', dark: '#12161c' };
+
+function savedTheme() {
+  try { return sessionStorage.getItem('theme'); } catch (e) { return null; }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = THEME_COLORS[theme];
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const current = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(current());
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      try { sessionStorage.setItem('theme', next); } catch (e) { /* storage blocked: still switch */ }
+      applyTheme(next);
+    });
+  }
+  // Follow OS changes until the visitor has picked a theme themselves
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', e => { if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light'); });
+  }
+}
 
 // Load publications from JSON file
 function loadPublications() {

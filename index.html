@@ -50,6 +50,20 @@
         }
         </script>
     <title>Dhruv Garg</title>
+    <meta name="theme-color" content="#ffffff">
+    <!-- Theme: follow the OS unless the visitor toggled during this visit. Runs before
+         first paint so there is no flash. The toggle itself is wired up in scripts.js. -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = sessionStorage.getItem('theme'); } catch (e) { }
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+            document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#12161c' : '#ffffff';
+        })();
+    </script>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
@@ -98,6 +112,10 @@
             <li><a href="#awards">Awards</a></li>
             <li><a href="#services">Service</a></li>
         </ul>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+            <i class="fas fa-moon icon-to-dark" aria-hidden="true"></i>
+            <i class="fas fa-sun icon-to-light" aria-hidden="true"></i>
+        </button>
     </nav>
 
     <main>
